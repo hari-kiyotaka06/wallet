@@ -1,3 +1,4 @@
+import { ExpenseSuggestions } from "./_components/ExpenseSuggestions";
 import { FinancialForm } from "./_components/FinancialForm";
 import { FinancialStressScore } from "./_components/FinancialStressScore";
 import { KeyRatios } from "./_components/KeyRatios";
@@ -16,6 +17,7 @@ export default function DashboardPage() {
         </div>
       </div>
       <ShadowWallet />
+      <ExpenseSuggestions />
     </div>
   );
 }

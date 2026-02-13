@@ -7,6 +7,7 @@ import type {
 import type {
   SubscriptionAnomalyDetectorOutput,
 } from "@/ai/flows/subscription-anomaly-detector";
+import type { ExpenseReductionSuggestionsOutput } from "@/ai/flows/expense-reduction-suggestions";
 
 export type FinancialData = {
   income: number;
@@ -39,6 +40,7 @@ export type AIAnalysis = {
   riskAnalysis: ExplainFinancialRiskOutput | null;
   performanceComparison: CompareFinancialPerformanceOutput | null;
   subscriptionAnomalies: SubscriptionAnomalyDetectorOutput | null;
+  expenseSuggestions: ExpenseReductionSuggestionsOutput | null;
 };
 
 export type Subscription = {

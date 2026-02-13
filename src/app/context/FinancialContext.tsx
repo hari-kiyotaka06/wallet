@@ -3,6 +3,7 @@
 import { compareFinancialPerformance } from "@/ai/flows/compare-financial-performance";
 import { explainFinancialRisk } from "@/ai/flows/explain-financial-risk";
 import { subscriptionAnomalyDetector } from "@/ai/flows/subscription-anomaly-detector";
+import { getExpenseReductionSuggestions } from "@/ai/flows/expense-reduction-suggestions";
 import { useToast } from "@/hooks/use-toast";
 import type {
   AIAnalysis,
@@ -82,6 +83,7 @@ export const FinancialProvider = ({
     riskAnalysis: null,
     performanceComparison: null,
     subscriptionAnomalies: null,
+    expenseSuggestions: null,
   });
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();
@@ -109,7 +111,7 @@ export const FinancialProvider = ({
 
   const runAIAnalysis = useCallback(async (currentData: FinancialData, prevData: FinancialData, metrics: DerivedMetrics) => {
     try {
-      const [riskRes, perfRes, subRes] = await Promise.all([
+      const [riskRes, perfRes, subRes, suggestionRes] = await Promise.all([
         explainFinancialRisk({
           financialStressScore: metrics.financialStressScore,
           debtToIncomeRatio: metrics.debtToIncomeRatio,
@@ -126,11 +128,13 @@ export const FinancialProvider = ({
           subscriptions: mockSubscriptions,
           financialStressForecast: mockFinancialStressForecast,
         }),
+        getExpenseReductionSuggestions({ financialData: currentData }),
       ]);
       setAiAnalysis({
         riskAnalysis: riskRes,
         performanceComparison: perfRes,
         subscriptionAnomalies: subRes,
+        expenseSuggestions: suggestionRes,
       });
     } catch (error) {
       console.error("AI analysis failed:", error);
@@ -139,7 +143,7 @@ export const FinancialProvider = ({
         title: "AI Analysis Error",
         description: "Failed to fetch AI-powered insights. Please try again later.",
       });
-      setAiAnalysis({ riskAnalysis: null, performanceComparison: null, subscriptionAnomalies: null });
+      setAiAnalysis({ riskAnalysis: null, performanceComparison: null, subscriptionAnomalies: null, expenseSuggestions: null });
     }
   }, [toast]);
   
