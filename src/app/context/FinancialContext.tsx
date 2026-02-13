@@ -123,6 +123,8 @@ export const FinancialProvider = ({
           debtToIncomeRatio: metrics.debtToIncomeRatio,
           expenseRatio: metrics.expenseRatio,
           savingsRate: metrics.savingsRate,
+          currentMonthData: currentData,
+          transactions: mockTransactions,
         }),
         compareFinancialPerformance({
           currentMonthData: currentData,
