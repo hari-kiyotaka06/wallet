@@ -10,6 +10,7 @@ import type {
   FinancialData,
   FinancialStressForecast,
   Subscription,
+  Transaction,
 } from "@/lib/types";
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 
@@ -46,6 +47,22 @@ const mockFinancialStressForecast: FinancialStressForecast[] = [
     { startDate: new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1).toISOString(), endDate: new Date(new Date().getFullYear(), new Date().getMonth()+1, 10).toISOString(), stressLevel: 'MEDIUM' },
 ];
 
+const mockTransactions: Transaction[] = [
+    { id: '1', date: new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString(), name: 'Salary', category: 'income', amount: 5000 },
+    { id: '2', date: new Date(new Date().getFullYear(), new Date().getMonth(), 2).toISOString(), name: 'Rent Payment', category: 'rent', amount: -1500 },
+    { id: '3', date: new Date(new Date().getFullYear(), new Date().getMonth(), 5).toISOString(), name: 'Groceries', category: 'food', amount: -250 },
+    { id: '4', date: new Date(new Date().getFullYear(), new Date().getMonth(), 7).toISOString(), name: 'Gasoline', category: 'transport', amount: -50 },
+    { id: '5', date: new Date(new Date().getFullYear(), new Date().getMonth(), 10).toISOString(), name: 'Movie Tickets', category: 'entertainment', amount: -40 },
+    { id: '6', date: new Date(new Date().getFullYear(), new Date().getMonth(), 12).toISOString(), name: 'Car Loan EMI', category: 'emis', amount: -600 },
+    { id: '7', date: new Date(new Date().getFullYear(), new Date().getMonth(), 15).toISOString(), name: 'Credit Card Bill', category: 'creditCardUsage', amount: -300 },
+    { id: '8', date: new Date(new Date().getFullYear(), new Date().getMonth(), 18).toISOString(), name: 'Dinner Out', category: 'food', amount: -150 },
+    { id: '9', date: new Date(new Date().getFullYear(), new Date().getMonth(), 20).toISOString(), name: 'Public Transport Pass', category: 'transport', amount: -100 },
+    { id: '10', date: new Date(new Date().getFullYear(), new Date().getMonth(), 22).toISOString(), name: 'Concert', category: 'entertainment', amount: -110 },
+    { id: '11', date: new Date(new Date().getFullYear(), new Date().getMonth(), 25).toISOString(), name: 'Groceries', category: 'food', amount: -100 },
+    { id: '12', date: new Date(new Date().getFullYear(), new Date().getMonth(), 28).toISOString(), name: 'Bus Fare', category: 'transport', amount: -50 },
+    { id: '13', date: new Date(new Date().getFullYear(), new Date().getMonth(), 30).toISOString(), name: 'Savings Transfer', category: 'savings', amount: -1750 },
+  ];
+
 type FinancialContextType = {
   currentMonthData: FinancialData;
   previousMonthData: FinancialData;
@@ -54,6 +71,7 @@ type FinancialContextType = {
   loading: boolean;
   updateFinancialData: (data: FinancialData) => Promise<void>;
   subscriptions: Subscription[];
+  transactions: Transaction[];
 };
 
 const FinancialContext = createContext<FinancialContextType | undefined>(
@@ -153,7 +171,8 @@ export const FinancialProvider = ({
         aiAnalysis,
         loading,
         updateFinancialData,
-        subscriptions: mockSubscriptions
+        subscriptions: mockSubscriptions,
+        transactions: mockTransactions,
       }}
     >
       {children}

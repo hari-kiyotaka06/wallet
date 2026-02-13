@@ -1,13 +1,15 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { TransactionsTable } from "./_components/TransactionsTable";
 
 export default function TransactionsPage() {
   return (
     <Card>
       <CardHeader>
         <CardTitle>Transactions</CardTitle>
+        <CardDescription>Here is a list of your recent transactions.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p>This page is a placeholder for future transaction history.</p>
+        <TransactionsTable />
       </CardContent>
     </Card>
   );

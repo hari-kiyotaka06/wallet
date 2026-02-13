@@ -19,6 +19,14 @@ export type FinancialData = {
   savings: number;
 };
 
+export type Transaction = {
+  id: string;
+  date: string;
+  name: string;
+  category: keyof FinancialData;
+  amount: number;
+};
+
 export type DerivedMetrics = {
   debtToIncomeRatio: number;
   expenseRatio: number;
