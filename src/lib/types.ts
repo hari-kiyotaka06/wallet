@@ -52,3 +52,7 @@ export type FinancialStressForecast = {
   endDate: string;
   stressLevel: "HIGH" | "MEDIUM" | "LOW";
 };
+
+export type HistoricalData = FinancialData & {
+  month: string;
+};

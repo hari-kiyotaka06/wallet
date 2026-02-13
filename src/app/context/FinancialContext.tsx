@@ -11,56 +11,47 @@ import type {
   FinancialStressForecast,
   Subscription,
   Transaction,
+  HistoricalData,
 } from "@/lib/types";
 import { createContext, useContext, useEffect, useState, useCallback } from "react";
 
-const initialCurrentMonthData: FinancialData = {
-  income: 5000,
-  rent: 1500,
-  food: 500,
-  transport: 200,
-  entertainment: 150,
-  emis: 600,
-  creditCardUsage: 300,
-  savings: 1750,
-};
+const mockHistoricalData: HistoricalData[] = [
+    { month: 'Jan 2024', income: 4500, rent: 1400, food: 450, transport: 220, entertainment: 180, emis: 600, creditCardUsage: 350, savings: 1300 },
+    { month: 'Feb 2024', income: 4600, rent: 1400, food: 500, transport: 230, entertainment: 150, emis: 600, creditCardUsage: 300, savings: 1420 },
+    { month: 'Mar 2024', income: 4700, rent: 1450, food: 480, transport: 210, entertainment: 190, emis: 600, creditCardUsage: 400, savings: 1370 },
+    { month: 'Apr 2024', income: 4800, rent: 1450, food: 550, transport: 240, entertainment: 220, emis: 600, creditCardUsage: 350, savings: 1390 },
+    { month: 'May 2024', income: 4900, rent: 1500, food: 520, transport: 200, entertainment: 170, emis: 600, creditCardUsage: 310, savings: 1600 },
+    { month: 'Jun 2024', income: 5000, rent: 1500, food: 500, transport: 200, entertainment: 150, emis: 600, creditCardUsage: 300, savings: 1750 },
+];
 
-const initialPreviousMonthData: FinancialData = {
-  income: 4800,
-  rent: 1500,
-  food: 600,
-  transport: 250,
-  entertainment: 200,
-  emis: 600,
-  creditCardUsage: 400,
-  savings: 1250,
-};
+const initialCurrentMonthData: FinancialData = mockHistoricalData[mockHistoricalData.length - 1];
+const initialPreviousMonthData: FinancialData = mockHistoricalData[mockHistoricalData.length - 2];
 
 const mockSubscriptions: Subscription[] = [
-  { name: "Netflix", renewalDate: new Date(2024, 6, 25).toISOString(), cost: 15.99 },
-  { name: "Spotify", renewalDate: new Date(2024, 7, 5).toISOString(), cost: 9.99 },
-  { name: "Cloud Storage", renewalDate: new Date(2024, 6, 15).toISOString(), cost: 5.00 },
+  { name: "Netflix", renewalDate: "2024-07-25T00:00:00.000Z", cost: 15.99 },
+  { name: "Spotify", renewalDate: "2024-08-05T00:00:00.000Z", cost: 9.99 },
+  { name: "Cloud Storage", renewalDate: "2024-07-15T00:00:00.000Z", cost: 5.00 },
 ];
 
 const mockFinancialStressForecast: FinancialStressForecast[] = [
-    { startDate: new Date(2024, 6, 10).toISOString(), endDate: new Date(2024, 6, 20).toISOString(), stressLevel: 'HIGH' },
-    { startDate: new Date(2024, 7, 1).toISOString(), endDate: new Date(2024, 7, 10).toISOString(), stressLevel: 'MEDIUM' },
+    { startDate: "2024-07-10T00:00:00.000Z", endDate: "2024-07-20T00:00:00.000Z", stressLevel: 'HIGH' },
+    { startDate: "2024-08-01T00:00:00.000Z", endDate: "2024-08-10T00:00:00.000Z", stressLevel: 'MEDIUM' },
 ];
 
 const mockTransactions: Transaction[] = [
-    { id: '1', date: new Date(2024, 6, 1).toISOString(), name: 'Salary', category: 'income', amount: 5000 },
-    { id: '2', date: new Date(2024, 6, 2).toISOString(), name: 'Rent Payment', category: 'rent', amount: -1500 },
-    { id: '3', date: new Date(2024, 6, 5).toISOString(), name: 'Groceries', category: 'food', amount: -250 },
-    { id: '4', date: new Date(2024, 6, 7).toISOString(), name: 'Gasoline', category: 'transport', amount: -50 },
-    { id: '5', date: new Date(2024, 6, 10).toISOString(), name: 'Movie Tickets', category: 'entertainment', amount: -40 },
-    { id: '6', date: new Date(2024, 6, 12).toISOString(), name: 'Car Loan EMI', category: 'emis', amount: -600 },
-    { id: '7', date: new Date(2024, 6, 15).toISOString(), name: 'Credit Card Bill', category: 'creditCardUsage', amount: -300 },
-    { id: '8', date: new Date(2024, 6, 18).toISOString(), name: 'Dinner Out', category: 'food', amount: -150 },
-    { id: '9', date: new Date(2024, 6, 20).toISOString(), name: 'Public Transport Pass', category: 'transport', amount: -100 },
-    { id: '10', date: new Date(2024, 6, 22).toISOString(), name: 'Concert', category: 'entertainment', amount: -110 },
-    { id: '11', date: new Date(2024, 6, 25).toISOString(), name: 'Groceries', category: 'food', amount: -100 },
-    { id: '12', date: new Date(2024, 6, 28).toISOString(), name: 'Bus Fare', category: 'transport', amount: -50 },
-    { id: '13', date: new Date(2024, 6, 30).toISOString(), name: 'Savings Transfer', category: 'savings', amount: -1750 },
+    { id: '1', date: "2024-07-01T00:00:00.000Z", name: 'Salary', category: 'income', amount: 5000 },
+    { id: '2', date: "2024-07-02T00:00:00.000Z", name: 'Rent Payment', category: 'rent', amount: -1500 },
+    { id: '3', date: "2024-07-05T00:00:00.000Z", name: 'Groceries', category: 'food', amount: -250 },
+    { id: '4', date: "2024-07-07T00:00:00.000Z", name: 'Gasoline', category: 'transport', amount: -50 },
+    { id: '5', date: "2024-07-10T00:00:00.000Z", name: 'Movie Tickets', category: 'entertainment', amount: -40 },
+    { id: '6', date: "2024-07-12T00:00:00.000Z", name: 'Car Loan EMI', category: 'emis', amount: -600 },
+    { id: '7', date: "2024-07-15T00:00:00.000Z", name: 'Credit Card Bill', category: 'creditCardUsage', amount: -300 },
+    { id: '8', date: "2024-07-18T00:00:00.000Z", name: 'Dinner Out', category: 'food', amount: -150 },
+    { id: '9', date: "2024-07-20T00:00:00.000Z", name: 'Public Transport Pass', category: 'transport', amount: -100 },
+    { id: '10', date: "2024-07-22T00:00:00.000Z", name: 'Concert', category: 'entertainment', amount: -110 },
+    { id: '11', date: "2024-07-25T00:00:00.000Z", name: 'Groceries', category: 'food', amount: -100 },
+    { id: '12', date: "2024-07-28T00:00:00.000Z", name: 'Bus Fare', category: 'transport', amount: -50 },
+    { id: '13', date: "2024-07-30T00:00:00.000Z", name: 'Savings Transfer', category: 'savings', amount: -1750 },
   ];
 
 type FinancialContextType = {
@@ -72,6 +63,7 @@ type FinancialContextType = {
   updateFinancialData: (data: FinancialData) => Promise<void>;
   subscriptions: Subscription[];
   transactions: Transaction[];
+  historicalData: HistoricalData[];
 };
 
 const FinancialContext = createContext<FinancialContextType | undefined>(
@@ -175,6 +167,7 @@ export const FinancialProvider = ({
         updateFinancialData,
         subscriptions: mockSubscriptions,
         transactions: mockTransactions,
+        historicalData: mockHistoricalData,
       }}
     >
       {children}
