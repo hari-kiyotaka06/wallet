@@ -72,8 +72,7 @@ Based on this data, provide:
 3. A list of specific declines, if any (e.g., 'Increased entertainment spending by $Z' or 'Decreased income by $W').
 4. A list of 3-5 actionable challenges for the user to improve their financial health in the coming month.
 
-Ensure the output is a JSON object conforming to the following schema:
-{{json-schema-description AIFinancialCoachFeedbackOutputSchema}}`,
+Ensure the output is a JSON object.`,
 });
 
 const aiFinancialCoachFeedbackFlow = ai.defineFlow(

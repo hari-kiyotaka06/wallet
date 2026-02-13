@@ -106,8 +106,7 @@ Then, provide a detailed explanation including:
 2.  **Potential Consequences**: Describe the potential consequences if the current financial situation continues, especially if they exceed their budget. For example, what happens if spending continues to outpace income?
 3.  **Personalized Recommendations**: Give specific, actionable recommendations to mitigate the identified risks and improve financial health, based on their specific spending habits shown in the transactions.
 
-Ensure the output is a JSON object matching the following schema:
-{{json-schema-description ExplainFinancialRiskOutputSchema}}`,
+Ensure the output is a JSON object.`,
 });
 
 const explainFinancialRiskFlow = ai.defineFlow(
