@@ -123,10 +123,34 @@ export const FinancialProvider = ({
       });
 
       setAiAnalysis({
-        riskAnalysis: analysisResult.riskAnalysis,
-        performanceComparison: analysisResult.performanceComparison,
-        subscriptionAnomalies: analysisResult.subscriptionAnomalies,
-        expenseSuggestions: analysisResult.expenseSuggestions,
+        riskAnalysis: {
+            riskLevel: analysisResult.riskLevel,
+            reasons: analysisResult.reasons,
+            potentialConsequences: analysisResult.potentialConsequences,
+            recommendations: analysisResult.recommendations,
+        },
+        performanceComparison: {
+            comparisonSummary: analysisResult.comparisonSummary,
+            improvements: analysisResult.improvements,
+            declines: analysisResult.declines,
+            challenges: analysisResult.challenges,
+        },
+        subscriptionAnomalies: {
+            anomalousSubscriptions: analysisResult.anomalousSubscriptions.map(anomaly => ({
+                subscription: {
+                    name: anomaly.name,
+                    renewalDate: anomaly.renewalDate,
+                    cost: anomaly.cost,
+                },
+                reason: anomaly.reason,
+                suggestion: anomaly.suggestion,
+            })),
+            overallAnalysis: analysisResult.subscriptionOverallAnalysis,
+        },
+        expenseSuggestions: {
+            suggestions: analysisResult.suggestions,
+            overallSummary: analysisResult.expenseOverallSummary,
+        },
       });
     } catch (error) {
       console.error("AI analysis failed:", error);
