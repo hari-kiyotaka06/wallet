@@ -1,9 +1,6 @@
 "use client";
 
-import { compareFinancialPerformance } from "@/ai/flows/compare-financial-performance";
-import { explainFinancialRisk } from "@/ai/flows/explain-financial-risk";
-import { subscriptionAnomalyDetector } from "@/ai/flows/subscription-anomaly-detector";
-import { getExpenseReductionSuggestions } from "@/ai/flows/expense-reduction-suggestions";
+import { comprehensiveFinancialAnalysis } from "@/ai/flows/comprehensive-financial-analysis";
 import { useToast } from "@/hooks/use-toast";
 import type {
   AIAnalysis,
@@ -111,30 +108,25 @@ export const FinancialProvider = ({
 
   const runAIAnalysis = useCallback(async (currentData: FinancialData, prevData: FinancialData, metrics: DerivedMetrics) => {
     try {
-      const [riskRes, perfRes, subRes, suggestionRes] = await Promise.all([
-        explainFinancialRisk({
+      const analysisResult = await comprehensiveFinancialAnalysis({
+        currentMonthData: currentData,
+        previousMonthData: prevData,
+        metrics: {
           financialStressScore: metrics.financialStressScore,
           debtToIncomeRatio: metrics.debtToIncomeRatio,
           expenseRatio: metrics.expenseRatio,
           savingsRate: metrics.savingsRate,
-          currentMonthData: currentData,
-          transactions: mockTransactions,
-        }),
-        compareFinancialPerformance({
-          currentMonthData: currentData,
-          previousMonthData: prevData,
-        }),
-        subscriptionAnomalyDetector({
-          subscriptions: mockSubscriptions,
-          financialStressForecast: mockFinancialStressForecast,
-        }),
-        getExpenseReductionSuggestions({ financialData: currentData }),
-      ]);
+        },
+        transactions: mockTransactions,
+        subscriptions: mockSubscriptions,
+        financialStressForecast: mockFinancialStressForecast,
+      });
+
       setAiAnalysis({
-        riskAnalysis: riskRes,
-        performanceComparison: perfRes,
-        subscriptionAnomalies: subRes,
-        expenseSuggestions: suggestionRes,
+        riskAnalysis: analysisResult.riskAnalysis,
+        performanceComparison: analysisResult.performanceComparison,
+        subscriptionAnomalies: analysisResult.subscriptionAnomalies,
+        expenseSuggestions: analysisResult.expenseSuggestions,
       });
     } catch (error) {
       console.error("AI analysis failed:", error);
